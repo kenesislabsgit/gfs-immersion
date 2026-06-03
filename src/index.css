@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "VT323", monospace;
+  --font-mono: "Press Start 2P", monospace;
+  --font-display: "Press Start 2P", monospace;
+}
+
+@layer utilities {
+  .text-neon-cyan {
+    text-shadow: 2px 0 0 theme('colors.cyan.400'), -2px 0 0 theme('colors.fuchsia.500');
+  }
+  .text-neon-magenta {
+    text-shadow: 2px 0 0 theme('colors.fuchsia.500'), -2px 0 0 theme('colors.cyan.400');
+  }
+  .glitch-bg {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.15),
+      rgba(0,0,0,0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  }
+  .glitch-anim {
+    animation: glitch 1s linear infinite;
+  }
+  .glitch-anim-fast {
+    animation: glitch 0.3s linear infinite;
+  }
+  .screen-tear {
+    animation: tear 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glitch {
+  2%, 64% { transform: translate(2px,0) skew(0deg); }
+  4%, 60% { transform: translate(-2px,0) skew(0deg); }
+  62% { transform: translate(0,0) skew(5deg); }
+}
+
+@keyframes tear {
+  0% { transform: translateX(0); clip-path: inset(10% 0 80% 0); }
+  20% { transform: translateX(-4px); clip-path: inset(20% 0 60% 0); }
+  40% { transform: translateX(4px); clip-path: inset(50% 0 30% 0); }
+  60% { transform: translateX(-2px); clip-path: inset(80% 0 10% 0); }
+  80% { transform: translateX(2px); clip-path: inset(40% 0 40% 0); }
+  100% { transform: translateX(0); clip-path: inset(70% 0 20% 0); }
+}

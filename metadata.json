@@ -1,0 +1,7 @@
+{
+  "name": "Neon Synth Snake",
+  "description": "A dark neon synthwave application combining a Snake game with procedural AI-generated music tracks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
